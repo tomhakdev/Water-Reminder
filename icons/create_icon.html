@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Icon</title>
+</head>
+<body>
+    <canvas id="canvas" width="128" height="128"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const gradient = ctx.createLinearGradient(0, 0, 128, 128);
+        gradient.addColorStop(0, '#3b82f6');
+        gradient.addColorStop(1, '#2563eb');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 128, 128);
+
+        // Draw water droplet
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        // Water drop shape
+        ctx.moveTo(64, 32);
+        ctx.bezierCurveTo(44, 32, 32, 44, 32, 64);
+        ctx.bezierCurveTo(32, 84, 44, 96, 64, 96);
+        ctx.bezierCurveTo(84, 96, 96, 84, 96, 64);
+        ctx.bezierCurveTo(96, 44, 84, 32, 64, 32);
+        ctx.fill();
+
+        // Add highlight
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.beginPath();
+        ctx.arc(56, 48, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Download button
+        const link = document.createElement('a');
+        link.download = 'icon128.png';
+        link.href = canvas.toDataURL();
+        link.textContent = 'Download Icon';
+        link.style.display = 'block';
+        link.style.marginTop = '20px';
+        document.body.appendChild(link);
+    </script>
+</body>
+</html>

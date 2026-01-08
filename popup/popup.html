@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Reminder Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💧 Water Reminder</h1>
+
+    <div class="settings">
+      <label for="interval">Remind me every:</label>
+      <div class="input-group">
+        <input
+          type="number"
+          id="interval"
+          min="5"
+          max="180"
+          value="30"
+          placeholder="30"
+        >
+        <span class="unit">minutes</span>
+      </div>
+    </div>
+
+    <button id="saveBtn" class="btn-save">Save & Start</button>
+    <button id="stopBtn" class="btn-stop">Stop Reminders</button>
+
+    <div id="status" class="status"></div>
+
+    <div class="info">
+      <p class="tip">💡Stay hydrated!💡</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
